@@ -1,0 +1,32 @@
+{
+  "name": "rayneo-token-broker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker + SQLite Durable Object Token Broker (Scheme A passive access-token mirror) for RayNeo CLI",
+  "cloudflare": {
+    "label": "RayNeo Token Broker",
+    "products": [
+      "Workers",
+      "Durable Objects"
+    ],
+    "bindings": {
+      "BROKER_SECRET": {
+        "description": "Shared Bearer secret (>=32 chars) for iOS Loon and `rayneo sync`. Generate with `openssl rand -hex 32`. Optional `BROKER_READ_SECRET` / `BROKER_WRITE_SECRET` / `BROKER_ENCRYPTION_KEY` can also be added after deploy."
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/broker.test.ts",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261118.1",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.165.0"
+  }
+}
